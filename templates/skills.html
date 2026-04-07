@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills — Jak's Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#f5efe6;--brown:#3b1f0e;--mocha:#7c4a2d;--latte:#c9956a;--foam:#fdf8f2;--warm-gray:#9a8578; }
+    * { margin:0;padding:0;box-sizing:border-box; }
+    body { background:var(--foam);color:var(--brown);font-family:'Lora',serif;min-height:100vh; }
+    nav { display:flex;justify-content:space-between;align-items:center;padding:24px 60px;border-bottom:1px solid rgba(124,74,45,0.15);position:sticky;top:0;background:rgba(253,248,242,0.92);backdrop-filter:blur(12px);z-index:100; }
+    .logo { font-family:'Playfair Display',serif;font-size:22px;color:var(--brown);text-decoration:none;font-style:italic; }
+    .logo span { color:var(--mocha);font-style:normal; }
+    nav ul { list-style:none;display:flex;gap:36px; }
+    nav ul a { text-decoration:none;color:var(--warm-gray);font-size:14px;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s; }
+    nav ul a:hover, nav ul a.active { color:var(--mocha); }
+    .page { max-width:800px;margin:0 auto;padding:100px 40px; }
+    .page-tag { font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--latte);margin-bottom:16px; }
+    h1 { font-family:'Playfair Display',serif;font-size:52px;margin-bottom:16px; }
+    .subtitle { color:var(--warm-gray);font-size:16px;margin-bottom:60px;line-height:1.7; }
+    .skill-group { margin-bottom:48px; }
+    h2 { font-family:'Playfair Display',serif;font-size:24px;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid rgba(124,74,45,0.1); }
+    .skill-list { display:flex;flex-direction:column;gap:16px; }
+    .skill { display:flex;flex-direction:column;gap:8px; }
+    .skill-top { display:flex;justify-content:space-between;font-size:14px; }
+    .skill-name { color:var(--brown); }
+    .skill-level { color:var(--warm-gray); }
+    .bar { height:6px;background:rgba(124,74,45,0.1);border-radius:999px;overflow:hidden; }
+    .bar-fill { height:100%;background:linear-gradient(to right, var(--mocha), var(--latte));border-radius:999px;transition:width 1s ease; }
+    footer { text-align:center;padding:40px;font-size:13px;color:var(--warm-gray);border-top:1px solid rgba(124,74,45,0.1); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">Jak's <span>Café</span></a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/skills" class="active">Skills</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="page">
+    <p class="page-tag">⚡ What I know</p>
+    <h1>Skills</h1>
+    <p class="subtitle">Tools and technologies I work with — always adding more to the menu.</p>
+
+    <div class="skill-group">
+      <h2>Languages</h2>
+      <div class="skill-list">
+        <div class="skill">
+          <div class="skill-top"><span class="skill-name">Python</span><span class="skill-level">Learning</span></div>
+          <div class="bar"><div class="bar-fill" style="width:50%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span class="skill-name">HTML & CSS</span><span class="skill-level">Getting there</span></div>
+          <div class="bar"><div class="bar-fill" style="width:60%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span class="skill-name">JavaScript</span><span class="skill-level">Beginner</span></div>
+          <div class="bar"><div class="bar-fill" style="width:30%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h2>Tools & Frameworks</h2>
+      <div class="skill-list">
+        <div class="skill">
+          <div class="skill-top"><span class="skill-name">Flask</span><span class="skill-level">Learning</span></div>
+          <div class="bar"><div class="bar-fill" style="width:45%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span class="skill-name">Git & GitHub</span><span class="skill-level">Beginner</span></div>
+          <div class="bar"><div class="bar-fill" style="width:35%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span class="skill-name">VS Code</span><span class="skill-level">Comfortable</span></div>
+          <div class="bar"><div class="bar-fill" style="width:70%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Jak's Café — brewed with love ☕</footer>
+</body>
+</html>

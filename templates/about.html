@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Jak's Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#f5efe6;--brown:#3b1f0e;--mocha:#7c4a2d;--latte:#c9956a;--foam:#fdf8f2;--warm-gray:#9a8578; }
+    * { margin:0;padding:0;box-sizing:border-box; }
+    body { background:var(--foam);color:var(--brown);font-family:'Lora',serif;min-height:100vh; }
+    nav { display:flex;justify-content:space-between;align-items:center;padding:24px 60px;border-bottom:1px solid rgba(124,74,45,0.15);position:sticky;top:0;background:rgba(253,248,242,0.92);backdrop-filter:blur(12px);z-index:100; }
+    .logo { font-family:'Playfair Display',serif;font-size:22px;color:var(--brown);text-decoration:none;font-style:italic; }
+    .logo span { color:var(--mocha);font-style:normal; }
+    nav ul { list-style:none;display:flex;gap:36px; }
+    nav ul a { text-decoration:none;color:var(--warm-gray);font-size:14px;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s; }
+    nav ul a:hover, nav ul a.active { color:var(--mocha); }
+    .page { max-width:760px;margin:0 auto;padding:100px 40px; }
+    .page-tag { font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--latte);margin-bottom:16px; }
+    h1 { font-family:'Playfair Display',serif;font-size:52px;line-height:1.1;margin-bottom:40px; }
+    h1 em { font-style:italic;color:var(--mocha); }
+    .bio { font-size:18px;line-height:1.8;color:var(--brown);margin-bottom:24px; }
+    .divider { width:60px;height:2px;background:var(--latte);margin:48px 0; }
+    h2 { font-family:'Playfair Display',serif;font-size:28px;margin-bottom:20px; }
+    .facts { display:flex;flex-direction:column;gap:16px; }
+    .fact { display:flex;gap:20px;align-items:flex-start;padding:20px;background:var(--cream);border-radius:14px;border:1px solid rgba(124,74,45,0.1); }
+    .fact-icon { font-size:24px;flex-shrink:0; }
+    .fact-text { font-size:15px;color:var(--warm-gray);line-height:1.6; }
+    .fact-text strong { color:var(--brown);display:block;margin-bottom:4px; }
+    footer { text-align:center;padding:40px;font-size:13px;color:var(--warm-gray);border-top:1px solid rgba(124,74,45,0.1); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">Jak's <span>Café</span></a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about" class="active">About</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/skills">Skills</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="page">
+    <p class="page-tag">☕ About the barista</p>
+    <h1>Hey, I'm <em>Jak</em></h1>
+    <p class="bio">I'm a developer who loves building things for the web. I started coding because I wanted to bring ideas to life — and I haven't stopped since.</p>
+    <p class="bio">When I'm not coding, you'll find me exploring new tools, working on side projects, or just enjoying a good cup of coffee.</p>
+    <div class="divider"></div>
+    <h2>A few things about me</h2>
+    <div class="facts">
+      <div class="fact">
+        <span class="fact-icon">📍</span>
+        <div class="fact-text"><strong>Location</strong>Based in Sharjah, UAE</div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon">💻</span>
+        <div class="fact-text"><strong>Currently learning</strong>Python, Flask, and web development</div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon">🎯</span>
+        <div class="fact-text"><strong>Goal</strong>Build cool things and keep improving every day</div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon">☕</span>
+        <div class="fact-text"><strong>Fun fact</strong>This whole website is themed as a café because why not</div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Jak's Café — brewed with love ☕</footer>
+</body>
+</html>

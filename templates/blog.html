@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Jak's Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#f5efe6;--brown:#3b1f0e;--mocha:#7c4a2d;--latte:#c9956a;--foam:#fdf8f2;--warm-gray:#9a8578; }
+    * { margin:0;padding:0;box-sizing:border-box; }
+    body { background:var(--foam);color:var(--brown);font-family:'Lora',serif;min-height:100vh; }
+    nav { display:flex;justify-content:space-between;align-items:center;padding:24px 60px;border-bottom:1px solid rgba(124,74,45,0.15);position:sticky;top:0;background:rgba(253,248,242,0.92);backdrop-filter:blur(12px);z-index:100; }
+    .logo { font-family:'Playfair Display',serif;font-size:22px;color:var(--brown);text-decoration:none;font-style:italic; }
+    .logo span { color:var(--mocha);font-style:normal; }
+    nav ul { list-style:none;display:flex;gap:36px; }
+    nav ul a { text-decoration:none;color:var(--warm-gray);font-size:14px;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s; }
+    nav ul a:hover, nav ul a.active { color:var(--mocha); }
+    .page { max-width:760px;margin:0 auto;padding:100px 40px; }
+    .page-tag { font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--latte);margin-bottom:16px; }
+    h1 { font-family:'Playfair Display',serif;font-size:52px;margin-bottom:16px; }
+    .subtitle { color:var(--warm-gray);font-size:16px;margin-bottom:60px;line-height:1.7; }
+    .post { padding:36px 0;border-bottom:1px solid rgba(124,74,45,0.1); }
+    .post:last-child { border-bottom:none; }
+    .post-date { font-size:12px;color:var(--latte);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px; }
+    .post-title { font-family:'Playfair Display',serif;font-size:26px;margin-bottom:12px; }
+    .post-excerpt { font-size:15px;color:var(--warm-gray);line-height:1.7;margin-bottom:20px; }
+    .post-link { font-size:13px;color:var(--mocha);text-decoration:none; }
+    .post-link:hover { text-decoration:underline; }
+    footer { text-align:center;padding:40px;font-size:13px;color:var(--warm-gray);border-top:1px solid rgba(124,74,45,0.1); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">Jak's <span>Café</span></a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/skills">Skills</a></li>
+      <li><a href="/blog" class="active">Blog</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="page">
+    <p class="page-tag">📖 Fresh reads</p>
+    <h1>Blog</h1>
+    <p class="subtitle">Thoughts, stories, and things I've learned along the way.</p>
+
+    <div class="post">
+      <p class="post-date">April 7, 2026</p>
+      <h2 class="post-title">How I built my first Flask website</h2>
+      <p class="post-excerpt">Starting from a simple Python math quiz to deploying a full multi-page portfolio — here's everything I learned in one sitting.</p>
+      <a href="#" class="post-link">Read more →</a>
+    </div>
+
+    <div class="post">
+      <p class="post-date">Coming soon</p>
+      <h2 class="post-title">More posts brewing...</h2>
+      <p class="post-excerpt">I'll be writing more as I keep building and learning. Stay tuned!</p>
+    </div>
+  </div>
+  <footer>© 2026 Jak's Café — brewed with love ☕</footer>
+</body>
+</html>

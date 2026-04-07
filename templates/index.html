@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jak's Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5efe6;
+      --brown: #3b1f0e;
+      --mocha: #7c4a2d;
+      --latte: #c9956a;
+      --foam: #fdf8f2;
+      --warm-gray: #9a8578;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--foam);
+      color: var(--brown);
+      font-family: 'Lora', serif;
+      min-height: 100vh;
+    }
+    /* NOISE TEXTURE */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 60px;
+      border-bottom: 1px solid rgba(124,74,45,0.15);
+      position: sticky;
+      top: 0;
+      background: rgba(253,248,242,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--brown);
+      text-decoration: none;
+      font-style: italic;
+    }
+    .logo span { color: var(--mocha); font-style: normal; }
+    nav ul { list-style: none; display: flex; gap: 36px; }
+    nav ul a {
+      text-decoration: none;
+      color: var(--warm-gray);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover, nav ul a.active { color: var(--mocha); }
+
+    /* HERO */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 40px;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, var(--latte), transparent);
+    }
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--latte);
+      color: var(--mocha);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 32px;
+      animation: fadeUp 0.8s ease both;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 8vw, 96px);
+      line-height: 1.05;
+      color: var(--brown);
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--mocha);
+    }
+    .subtitle {
+      font-size: 18px;
+      color: var(--warm-gray);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .cta-row {
+      display: flex;
+      gap: 16px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .btn {
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-family: 'Lora', serif;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .btn-primary {
+      background: var(--mocha);
+      color: var(--foam);
+      border: none;
+    }
+    .btn-primary:hover { background: var(--brown); }
+    .btn-outline {
+      background: transparent;
+      color: var(--mocha);
+      border: 1px solid var(--latte);
+    }
+    .btn-outline:hover { background: var(--cream); }
+
+    /* MENU CARDS */
+    .menu {
+      padding: 100px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--latte);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      color: var(--brown);
+      margin-bottom: 60px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--cream);
+      border: 1px solid rgba(124,74,45,0.12);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-decoration: none;
+      color: var(--brown);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(59,31,14,0.1);
+    }
+    .card-icon { font-size: 32px; }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--warm-gray);
+      line-height: 1.6;
+    }
+    .card-link {
+      font-size: 13px;
+      color: var(--mocha);
+      margin-top: auto;
+      letter-spacing: 0.05em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      font-size: 13px;
+      color: var(--warm-gray);
+      border-top: 1px solid rgba(124,74,45,0.1);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">Jak's <span>Café</span></a>
+    <ul>
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/skills">Skills</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <span class="tag">☕ Now serving — portfolio edition</span>
+    <h1>Welcome to<br><em>Jak's Café</em></h1>
+    <p class="subtitle">A warm corner of the internet where I share my projects, skills, and thoughts — brewed fresh daily.</p>
+    <div class="cta-row">
+      <a href="/projects" class="btn btn-primary">See My Work</a>
+      <a href="/about" class="btn btn-outline">About Me</a>
+    </div>
+  </section>
+
+  <section class="menu">
+    <p class="section-label">Our Menu</p>
+    <h2 class="section-title">What would you like?</h2>
+    <div class="cards">
+      <a href="/about" class="card">
+        <span class="card-icon">🪴</span>
+        <span class="card-name">About Me</span>
+        <span class="card-desc">Who I am, where I come from, and what drives me.</span>
+        <span class="card-link">Read more →</span>
+      </a>
+      <a href="/projects" class="card">
+        <span class="card-icon">🛠️</span>
+        <span class="card-name">Projects</span>
+        <span class="card-desc">A showcase of things I've built and am proud of.</span>
+        <span class="card-link">Browse →</span>
+      </a>
+      <a href="/skills" class="card">
+        <span class="card-icon">⚡</span>
+        <span class="card-name">Skills</span>
+        <span class="card-desc">The tools and technologies I work with.</span>
+        <span class="card-link">View →</span>
+      </a>
+      <a href="/blog" class="card">
+        <span class="card-icon">📖</span>
+        <span class="card-name">Blog</span>
+        <span class="card-desc">Thoughts, learnings, and stories from the journey.</span>
+        <span class="card-link">Read →</span>
+      </a>
+      <a href="/contact" class="card">
+        <span class="card-icon">✉️</span>
+        <span class="card-name">Contact</span>
+        <span class="card-desc">Let's talk — I'm always open to new opportunities.</span>
+        <span class="card-link">Say hi →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>© 2026 Jak's Café — brewed with love ☕</footer>
+</body>
+</html>

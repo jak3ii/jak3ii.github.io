@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Jak's Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#f5efe6;--brown:#3b1f0e;--mocha:#7c4a2d;--latte:#c9956a;--foam:#fdf8f2;--warm-gray:#9a8578; }
+    * { margin:0;padding:0;box-sizing:border-box; }
+    body { background:var(--foam);color:var(--brown);font-family:'Lora',serif;min-height:100vh; }
+    nav { display:flex;justify-content:space-between;align-items:center;padding:24px 60px;border-bottom:1px solid rgba(124,74,45,0.15);position:sticky;top:0;background:rgba(253,248,242,0.92);backdrop-filter:blur(12px);z-index:100; }
+    .logo { font-family:'Playfair Display',serif;font-size:22px;color:var(--brown);text-decoration:none;font-style:italic; }
+    .logo span { color:var(--mocha);font-style:normal; }
+    nav ul { list-style:none;display:flex;gap:36px; }
+    nav ul a { text-decoration:none;color:var(--warm-gray);font-size:14px;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s; }
+    nav ul a:hover, nav ul a.active { color:var(--mocha); }
+    .page { max-width:1000px;margin:0 auto;padding:100px 40px; }
+    .page-tag { font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--latte);margin-bottom:16px; }
+    h1 { font-family:'Playfair Display',serif;font-size:52px;line-height:1.1;margin-bottom:16px; }
+    .subtitle { color:var(--warm-gray);font-size:16px;margin-bottom:60px;line-height:1.7; }
+    .projects-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px; }
+    .project-card { background:var(--cream);border:1px solid rgba(124,74,45,0.12);border-radius:20px;padding:36px;transition:transform 0.25s,box-shadow 0.25s; }
+    .project-card:hover { transform:translateY(-6px);box-shadow:0 20px 40px rgba(59,31,14,0.1); }
+    .project-num { font-size:12px;color:var(--latte);letter-spacing:0.1em;margin-bottom:16px; }
+    .project-name { font-family:'Playfair Display',serif;font-size:24px;margin-bottom:12px; }
+    .project-desc { font-size:14px;color:var(--warm-gray);line-height:1.7;margin-bottom:24px; }
+    .tags { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px; }
+    .tag { background:rgba(124,74,45,0.08);color:var(--mocha);font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid rgba(124,74,45,0.15); }
+    .project-link { font-size:13px;color:var(--mocha);text-decoration:none;letter-spacing:0.05em; }
+    .project-link:hover { text-decoration:underline; }
+    footer { text-align:center;padding:40px;font-size:13px;color:var(--warm-gray);border-top:1px solid rgba(124,74,45,0.1); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">Jak's <span>Café</span></a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/projects" class="active">Projects</a></li>
+      <li><a href="/skills">Skills</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="page">
+    <p class="page-tag">🛠️ My work</p>
+    <h1>Projects</h1>
+    <p class="subtitle">Things I've built, experimented with, and learned from.</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <p class="project-num">01</p>
+        <h2 class="project-name">Math Quiz App</h2>
+        <p class="project-desc">A simple web app that quizzes you on basic math. Built with Python Flask and hosted live on Railway.</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Flask</span>
+          <span class="tag">HTML/CSS</span>
+        </div>
+        <a href="#" class="project-link">View project →</a>
+      </div>
+      <div class="project-card">
+        <p class="project-num">02</p>
+        <h2 class="project-name">This Website</h2>
+        <p class="project-desc">A café-themed personal portfolio built with Flask, deployed on Railway, and version-controlled with GitHub.</p>
+        <div class="tags">
+          <span class="tag">Flask</span>
+          <span class="tag">CSS</span>
+          <span class="tag">Railway</span>
+        </div>
+        <a href="#" class="project-link">View project →</a>
+      </div>
+      <div class="project-card">
+        <p class="project-num">03</p>
+        <h2 class="project-name">Coming Soon</h2>
+        <p class="project-desc">Something new is brewing. Check back soon for more projects as I keep building and learning.</p>
+        <div class="tags">
+          <span class="tag">???</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Jak's Café — brewed with love ☕</footer>
+</body>
+</html>
