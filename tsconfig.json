@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": ".netlify/functions-internal"
+  },
+  "include": ["db/**/*.ts", "netlify/**/*.ts", "drizzle.config.ts"]
+}

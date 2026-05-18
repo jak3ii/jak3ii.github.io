@@ -1,2 +1,13 @@
 [build]
   publish = "templates"
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+  conditions = { Role = ["admin"] }
+
+[[redirects]]
+  from = "/admin"
+  to = "/"
+  status = 302
