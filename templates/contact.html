@@ -35,6 +35,10 @@
     .link-item a { color:var(--mocha);text-decoration:none; }
     .link-item a:hover { text-decoration:underline; }
     footer { text-align:center;padding:40px;font-size:13px;color:var(--warm-gray);border-top:1px solid rgba(124,74,45,0.1); }
+    .alert { padding:16px 20px;border-radius:12px;margin-bottom:20px;font-size:15px;display:none; }
+    .alert.success { background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7; }
+    .alert.error { background:#fce4ec;color:#c62828;border:1px solid #f48fb1; }
+    .btn:disabled { opacity:0.6;cursor:not-allowed; }
   </style>
 </head>
 <body>
@@ -54,19 +58,20 @@
     <h1>Contact</h1>
     <p class="subtitle">Want to work together or just say hi? Drop me a message and I'll get back to you.</p>
 
+    <div id="alert" class="alert" role="alert"></div>
     <div class="field">
-      <label>Name</label>
-      <input type="text" placeholder="Your name">
+      <label for="name">Name</label>
+      <input id="name" type="text" placeholder="Your name" required>
     </div>
     <div class="field">
-      <label>Email</label>
-      <input type="email" placeholder="your@email.com">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="your@email.com" required>
     </div>
     <div class="field">
-      <label>Message</label>
-      <textarea placeholder="What's on your mind?"></textarea>
+      <label for="message">Message</label>
+      <textarea id="message" placeholder="What's on your mind?" required></textarea>
     </div>
-    <button class="btn">Send Message ☕</button>
+    <button id="submit-btn" class="btn" onclick="submitForm()">Send Message ☕</button>
 
     <div class="divider"></div>
     <div class="links">
@@ -75,5 +80,55 @@
     </div>
   </div>
   <footer>© 2026 Jak's Café — brewed with love ☕</footer>
+  <script>
+    async function submitForm() {
+      const btn = document.getElementById('submit-btn');
+      const alert = document.getElementById('alert');
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        showAlert('error', 'Please fill in all fields.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      alert.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, message }),
+        });
+
+        if (res.ok) {
+          showAlert('success', 'Your message has been sent! I\'ll get back to you soon ☕');
+          document.getElementById('name').value = '';
+          document.getElementById('email').value = '';
+          document.getElementById('message').value = '';
+          btn.textContent = 'Sent ✓';
+        } else {
+          const data = await res.json().catch(() => ({}));
+          showAlert('error', data.error || 'Something went wrong. Please try again.');
+          btn.disabled = false;
+          btn.textContent = 'Send Message ☕';
+        }
+      } catch {
+        showAlert('error', 'Network error. Please check your connection and try again.');
+        btn.disabled = false;
+        btn.textContent = 'Send Message ☕';
+      }
+    }
+
+    function showAlert(type, text) {
+      const alert = document.getElementById('alert');
+      alert.className = 'alert ' + type;
+      alert.textContent = text;
+      alert.style.display = 'block';
+    }
+  </script>
 </body>
 </html>

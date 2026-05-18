@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Jak's Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#f5efe6;--brown:#3b1f0e;--mocha:#7c4a2d;--latte:#c9956a;--foam:#fdf8f2;--warm-gray:#9a8578; }
+    * { margin:0;padding:0;box-sizing:border-box; }
+    body { background:var(--foam);color:var(--brown);font-family:'Lora',serif;min-height:100vh; }
+    nav { display:flex;justify-content:space-between;align-items:center;padding:24px 60px;border-bottom:1px solid rgba(124,74,45,0.15);position:sticky;top:0;background:rgba(253,248,242,0.92);backdrop-filter:blur(12px);z-index:100; }
+    .logo { font-family:'Playfair Display',serif;font-size:22px;color:var(--brown);text-decoration:none;font-style:italic; }
+    .logo span { color:var(--mocha);font-style:normal; }
+    .nav-actions { display:flex;align-items:center;gap:24px; }
+    .nav-user { font-size:13px;color:var(--warm-gray); }
+    .btn-sm { padding:8px 20px;background:var(--mocha);color:var(--foam);border:none;border-radius:999px;font-family:'Lora',serif;font-size:13px;cursor:pointer;transition:background 0.2s;text-decoration:none;display:inline-block; }
+    .btn-sm:hover { background:var(--brown); }
+    .btn-outline { background:transparent;border:1px solid var(--mocha);color:var(--mocha); }
+    .btn-outline:hover { background:var(--mocha);color:var(--foam); }
+
+    /* Login panel */
+    #login-view { max-width:440px;margin:100px auto;padding:0 40px; }
+    .page-tag { font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--latte);margin-bottom:16px; }
+    h1 { font-family:'Playfair Display',serif;font-size:42px;margin-bottom:12px; }
+    .subtitle { color:var(--warm-gray);font-size:15px;margin-bottom:40px;line-height:1.7; }
+    .field { margin-bottom:20px; }
+    label { display:block;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mocha);margin-bottom:8px; }
+    input { width:100%;padding:14px 18px;background:var(--cream);border:1px solid rgba(124,74,45,0.15);border-radius:12px;font-family:'Lora',serif;font-size:15px;color:var(--brown);outline:none;transition:border-color 0.2s; }
+    input:focus { border-color:var(--mocha); }
+    .btn { display:inline-block;padding:14px 40px;background:var(--mocha);color:var(--foam);border:none;border-radius:999px;font-family:'Lora',serif;font-size:15px;cursor:pointer;transition:background 0.2s;margin-top:8px;width:100%;text-align:center; }
+    .btn:hover { background:var(--brown); }
+    .btn:disabled { opacity:0.6;cursor:not-allowed; }
+    .alert { padding:14px 18px;border-radius:12px;margin-bottom:20px;font-size:14px;display:none; }
+    .alert.error { background:#fce4ec;color:#c62828;border:1px solid #f48fb1; }
+    .alert.success { background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7; }
+
+    /* Dashboard */
+    #dashboard-view { max-width:900px;margin:0 auto;padding:60px 40px;display:none; }
+    .dashboard-header { display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:48px; }
+    .dashboard-title { font-family:'Playfair Display',serif;font-size:42px; }
+    .stat { font-size:13px;color:var(--warm-gray);margin-top:8px; }
+    .submissions-list { display:flex;flex-direction:column;gap:16px; }
+    .submission-card { background:var(--cream);border:1px solid rgba(124,74,45,0.12);border-radius:16px;padding:28px;transition:box-shadow 0.2s; }
+    .submission-card:hover { box-shadow:0 4px 20px rgba(59,31,14,0.08); }
+    .card-header { display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px; }
+    .card-name { font-size:17px;font-weight:500;color:var(--brown); }
+    .card-email { font-size:13px;color:var(--mocha);margin-top:3px; }
+    .card-date { font-size:12px;color:var(--warm-gray);text-align:right; }
+    .card-message { font-size:15px;color:var(--warm-gray);line-height:1.7;white-space:pre-wrap; }
+    .divider { width:60px;height:2px;background:var(--latte);margin:20px 0; }
+    .empty-state { text-align:center;padding:80px 40px;color:var(--warm-gray); }
+    .empty-icon { font-size:48px;margin-bottom:20px; }
+    .empty-text { font-size:16px; }
+    .loading { text-align:center;padding:80px;color:var(--warm-gray);font-size:15px; }
+    footer { text-align:center;padding:40px;font-size:13px;color:var(--warm-gray);border-top:1px solid rgba(124,74,45,0.1);margin-top:60px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">Jak's <span>Café</span></a>
+    <div class="nav-actions">
+      <span id="nav-user" class="nav-user" style="display:none"></span>
+      <button id="logout-btn" class="btn-sm btn-outline" onclick="logout()" style="display:none">Sign out</button>
+    </div>
+  </nav>
+
+  <!-- Login view -->
+  <div id="login-view">
+    <p class="page-tag">🔐 Admin access</p>
+    <h1>Sign in</h1>
+    <p class="subtitle">Enter your admin credentials to view contact submissions.</p>
+    <div id="login-alert" class="alert error"></div>
+    <div class="field">
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" placeholder="admin@example.com" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="field">
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button id="login-btn" class="btn" onclick="doLogin()">Sign in</button>
+  </div>
+
+  <!-- Dashboard view -->
+  <div id="dashboard-view">
+    <div class="dashboard-header">
+      <div>
+        <p class="page-tag">📬 Inbox</p>
+        <h2 class="dashboard-title">Contact submissions</h2>
+        <p id="submission-count" class="stat"></p>
+      </div>
+    </div>
+    <div id="submissions-container" class="loading">Loading submissions…</div>
+  </div>
+
+  <footer>© 2026 Jak's Café — admin panel ☕</footer>
+
+  <script>
+    const TOKEN_KEY = 'nf_admin_token';
+    const TOKEN_EMAIL_KEY = 'nf_admin_email';
+
+    async function doLogin() {
+      const emailEl = document.getElementById('login-email');
+      const passEl = document.getElementById('login-password');
+      const btn = document.getElementById('login-btn');
+      const alert = document.getElementById('login-alert');
+
+      const email = emailEl.value.trim();
+      const password = passEl.value;
+
+      if (!email || !password) {
+        showLoginAlert('Please enter your email and password.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+      alert.style.display = 'none';
+
+      try {
+        const res = await fetch('/.netlify/identity/token', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ grant_type: 'password', username: email, password }),
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          showLoginAlert(err.error_description || 'Invalid email or password.');
+          btn.disabled = false;
+          btn.textContent = 'Sign in';
+          return;
+        }
+
+        const data = await res.json();
+        localStorage.setItem(TOKEN_KEY, data.access_token);
+        localStorage.setItem(TOKEN_EMAIL_KEY, email);
+        await showDashboard(data.access_token, email);
+      } catch {
+        showLoginAlert('Network error. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'Sign in';
+      }
+    }
+
+    function showLoginAlert(msg) {
+      const el = document.getElementById('login-alert');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    async function showDashboard(token, email) {
+      document.getElementById('login-view').style.display = 'none';
+      document.getElementById('dashboard-view').style.display = 'block';
+      document.getElementById('nav-user').textContent = email;
+      document.getElementById('nav-user').style.display = 'inline';
+      document.getElementById('logout-btn').style.display = 'inline-block';
+
+      await loadSubmissions(token);
+    }
+
+    async function loadSubmissions(token) {
+      const container = document.getElementById('submissions-container');
+      container.className = 'loading';
+      container.textContent = 'Loading submissions…';
+
+      try {
+        const res = await fetch('/api/admin/submissions', {
+          credentials: 'include',
+          headers: { 'Authorization': 'Bearer ' + token },
+        });
+
+        if (res.status === 401 || res.status === 403) {
+          localStorage.removeItem(TOKEN_KEY);
+          localStorage.removeItem(TOKEN_EMAIL_KEY);
+          alert('Access denied. You do not have admin privileges.');
+          location.reload();
+          return;
+        }
+
+        if (!res.ok) {
+          container.className = '';
+          container.innerHTML = '<p style="color:var(--warm-gray)">Failed to load submissions.</p>';
+          return;
+        }
+
+        const submissions = await res.json();
+        renderSubmissions(submissions);
+      } catch {
+        container.className = '';
+        container.innerHTML = '<p style="color:var(--warm-gray)">Network error. Please refresh the page.</p>';
+      }
+    }
+
+    function renderSubmissions(submissions) {
+      const container = document.getElementById('submissions-container');
+      const countEl = document.getElementById('submission-count');
+
+      countEl.textContent = submissions.length === 1
+        ? '1 message received'
+        : submissions.length + ' messages received';
+
+      if (submissions.length === 0) {
+        container.className = 'empty-state';
+        container.innerHTML = `
+          <div class="empty-icon">✉️</div>
+          <p class="empty-text">No messages yet. Share your contact page and check back later.</p>
+        `;
+        return;
+      }
+
+      container.className = 'submissions-list';
+      container.innerHTML = submissions.map(function(s) {
+        const date = new Date(s.created_at);
+        const dateStr = date.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+        const timeStr = date.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit' });
+        return `
+          <div class="submission-card">
+            <div class="card-header">
+              <div>
+                <div class="card-name">${escapeHtml(s.name)}</div>
+                <div class="card-email">${escapeHtml(s.email)}</div>
+              </div>
+              <div class="card-date">${dateStr}<br>${timeStr}</div>
+            </div>
+            <div class="divider"></div>
+            <div class="card-message">${escapeHtml(s.message)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function logout() {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(TOKEN_EMAIL_KEY);
+      document.cookie = 'nf_jwt=; Max-Age=0; path=/';
+      document.getElementById('dashboard-view').style.display = 'none';
+      document.getElementById('login-view').style.display = 'block';
+      document.getElementById('nav-user').style.display = 'none';
+      document.getElementById('logout-btn').style.display = 'none';
+      document.getElementById('login-btn').disabled = false;
+      document.getElementById('login-btn').textContent = 'Sign in';
+    }
+
+    // Auto-login if token exists
+    (async function init() {
+      const token = localStorage.getItem(TOKEN_KEY);
+      const email = localStorage.getItem(TOKEN_EMAIL_KEY);
+      if (token && email) {
+        await showDashboard(token, email);
+      }
+    })();
+  </script>
+</body>
+</html>
