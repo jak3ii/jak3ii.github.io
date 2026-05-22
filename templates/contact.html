@@ -29,6 +29,9 @@
     textarea { height:140px;resize:vertical; }
     .btn { display:inline-block;padding:16px 40px;background:var(--mocha);color:var(--foam);border:none;border-radius:999px;font-family:'Lora',serif;font-size:15px;cursor:pointer;transition:background 0.2s;margin-top:8px; }
     .btn:hover { background:var(--brown); }
+    .flash { padding:12px 14px;border-radius:10px;margin-bottom:14px;border:1px solid rgba(124,74,45,0.15); }
+    .flash.success { background:#eaf8ee;color:#145a2c;border-color:rgba(33,112,56,.25); }
+    .flash.error { background:#ffecec;color:#8a1f1f;border-color:rgba(163,38,38,.24); }
     .divider { width:60px;height:2px;background:var(--latte);margin:48px 0; }
     .links { display:flex;flex-direction:column;gap:16px; }
     .link-item { display:flex;align-items:center;gap:16px;font-size:15px;color:var(--warm-gray); }
@@ -54,19 +57,29 @@
     <h1>Contact</h1>
     <p class="subtitle">Want to work together or just say hi? Drop me a message and I'll get back to you.</p>
 
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/contact">
     <div class="field">
       <label>Name</label>
-      <input type="text" placeholder="Your name">
+      <input type="text" name="name" placeholder="Your name" required>
     </div>
     <div class="field">
       <label>Email</label>
-      <input type="email" placeholder="your@email.com">
+      <input type="email" name="email" placeholder="your@email.com" required>
     </div>
     <div class="field">
       <label>Message</label>
-      <textarea placeholder="What's on your mind?"></textarea>
+      <textarea name="message" placeholder="What's on your mind?" required></textarea>
     </div>
-    <button class="btn">Send Message ☕</button>
+    <button class="btn" type="submit">Send Message ☕</button>
+    </form>
 
     <div class="divider"></div>
     <div class="links">

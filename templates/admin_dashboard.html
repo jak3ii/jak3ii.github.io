@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Jak's Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#f5efe6;--brown:#3b1f0e;--mocha:#7c4a2d;--latte:#c9956a;--foam:#fdf8f2;--warm-gray:#9a8578; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--foam); color:var(--brown); font-family:'Lora',serif; min-height:100vh; }
+    nav {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:24px 60px; border-bottom:1px solid rgba(124,74,45,0.15);
+      position:sticky; top:0; background:rgba(253,248,242,0.92); backdrop-filter:blur(12px);
+    }
+    .logo { font-family:'Playfair Display',serif; font-size:22px; color:var(--brown); text-decoration:none; font-style:italic; }
+    .logo span { color:var(--mocha); font-style:normal; }
+    .logout-btn {
+      width:auto; border:1px solid rgba(124,74,45,.28); background:transparent; color:var(--mocha);
+      padding:10px 16px; border-radius:999px; cursor:pointer;
+    }
+    .page { max-width:1000px; margin:0 auto; padding:70px 40px; }
+    .page-tag { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--latte); margin-bottom:16px; }
+    h1 { font-family:'Playfair Display',serif; font-size:50px; margin-bottom:10px; }
+    .subtitle { color:var(--warm-gray); margin-bottom:34px; }
+    .flash { border:1px solid rgba(33,112,56,.22); color:#145a2c; background:#eaf8ee; border-radius:12px; padding:12px 14px; margin-bottom:16px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .card { background:var(--cream); border:1px solid rgba(124,74,45,0.14); border-radius:20px; padding:26px; }
+    .card h2 { font-family:'Playfair Display',serif; font-size:30px; margin-bottom:16px; }
+    .field-label { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--mocha); margin-bottom:8px; }
+    input, textarea {
+      width:100%; border:1px solid rgba(124,74,45,0.2); background:#fffdf9; border-radius:12px; padding:12px 14px;
+      color:var(--brown); margin-bottom:14px; font-size:15px;
+    }
+    .publish-btn { border:none; background:var(--mocha); color:var(--foam); border-radius:999px; padding:13px 20px; cursor:pointer; }
+    .post-item { border-bottom:1px solid rgba(124,74,45,0.14); padding:16px 0; }
+    .post-item:last-child { border-bottom:none; }
+    .post-row { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+    .post-title { font-family:'Playfair Display',serif; font-size:22px; }
+    .post-content { margin-top:8px; color:var(--warm-gray); line-height:1.6; }
+    .delete-btn { border:none; background:#a32626; color:#fff; border-radius:999px; padding:8px 12px; cursor:pointer; }
+    @media (max-width:900px) { nav{padding:20px 24px;} .page{padding:48px 20px;} .grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">Jak's <span>Café</span></a>
+    <form method="POST" action="/admin/logout" style="width:auto;">
+      <button class="logout-btn">Logout</button>
+    </form>
+  </nav>
+
+  <main class="page">
+    <p class="page-tag">🛠️ Back office</p>
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">Create and manage your blog posts in one place.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="grid">
+      <article class="card">
+        <h2>Create Post</h2>
+        <form method="POST" action="/admin/posts">
+          <label class="field-label" for="title">Post title</label>
+          <input id="title" name="title" placeholder="Write a title" required>
+
+          <label class="field-label" for="content">Post content</label>
+          <textarea id="content" name="content" rows="8" placeholder="Write your post" required></textarea>
+
+          <button type="submit" class="publish-btn">Publish Post</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>Existing Posts</h2>
+        {% if posts %}
+          {% for post in posts %}
+            <div class="post-item">
+              <div class="post-row">
+                <strong class="post-title">{{ post.title }}</strong>
+                <form method="POST" action="/admin/posts/{{ post.id }}/delete" style="width:auto;">
+                  <button class="delete-btn">Delete</button>
+                </form>
+              </div>
+              <p class="post-content">{{ post.content[:180] }}{% if post.content|length > 180 %}...{% endif %}</p>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="post-content">No posts yet. Create your first one.</p>
+        {% endif %}
+      </article>
+
+      <article class="card" style="grid-column: 1 / -1;">
+        <h2>Contact Messages</h2>
+        <p class="post-content" style="margin-top:-4px;">Open each message to view full details and actions.</p>
+        {% if contacts %}
+          {% for contact in contacts %}
+            <div class="post-item">
+              <div class="post-row">
+                <strong class="post-title">{{ contact.name }}</strong>
+                <span class="field-label" style="margin-bottom:0;">{{ contact.created_at[:10] }} · {% if contact.is_read %}Read{% else %}Unread{% endif %}</span>
+              </div>
+              <p class="post-content" style="margin-top:4px;"><strong>Email:</strong> {{ contact.email }}</p>
+              <p class="post-content">{{ contact.message[:120] }}{% if contact.message|length > 120 %}...{% endif %}</p>
+              <p style="margin-top:10px;"><a href="/admin/contacts/{{ contact.id }}" style="color:var(--mocha);text-decoration:none;">Open message →</a></p>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="post-content">No contact messages yet.</p>
+        {% endif %}
+      </article>
+
+    </section>
+  </main>
+</body>
+</html>
