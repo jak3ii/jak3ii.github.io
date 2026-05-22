@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Message — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#f5efe6;--brown:#3b1f0e;--mocha:#7c4a2d;--latte:#c9956a;--foam:#fdf8f2;--warm-gray:#9a8578; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--foam); color:var(--brown); font-family:'Lora',serif; min-height:100vh; }
+    .page { max-width:900px; margin:0 auto; padding:60px 24px; }
+    .card { background:var(--cream); border:1px solid rgba(124,74,45,0.15); border-radius:20px; padding:28px; }
+    h1 { font-family:'Playfair Display',serif; font-size:44px; margin-bottom:8px; }
+    .meta { color:var(--warm-gray); margin-bottom:14px; }
+    .line { margin:10px 0; }
+    .msg { margin-top:18px; white-space:pre-wrap; line-height:1.8; color:var(--brown); }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+    .btn { border:none; border-radius:999px; padding:10px 14px; cursor:pointer; }
+    .btn-main { background:var(--mocha); color:var(--foam); }
+    .btn-danger { background:#a32626; color:#fff; }
+    .btn-ghost { background:transparent; border:1px solid rgba(124,74,45,.25); color:var(--mocha); text-decoration:none; display:inline-block; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="card">
+      <h1>{{ contact.name }}</h1>
+      <p class="meta">{{ contact.email }} · {{ contact.created_at[:10] }} · {% if contact.is_read %}Read{% else %}Unread{% endif %}</p>
+      <p class="msg">{{ contact.message }}</p>
+
+      <div class="row">
+        {% if not contact.is_read %}
+          <form method="POST" action="/admin/contacts/{{ contact.id }}/read">
+            <button class="btn btn-main" type="submit">Mark as read</button>
+          </form>
+        {% endif %}
+        <form method="POST" action="/admin/contacts/{{ contact.id }}/delete" onsubmit="return confirm('Delete this message?');">
+          <button class="btn btn-danger" type="submit">Delete message</button>
+        </form>
+        <a class="btn btn-ghost" href="/admin/dashboard">← Back to dashboard</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

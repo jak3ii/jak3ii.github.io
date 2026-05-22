@@ -48,10 +48,14 @@ def init_db():
                 name TEXT NOT NULL,
                 email TEXT NOT NULL,
                 message TEXT NOT NULL,
-                created_at TEXT NOT NULL
+                created_at TEXT NOT NULL,
+                is_read INTEGER NOT NULL DEFAULT 0
             )
             """
         )
+        columns = [r[1] for r in conn.execute("PRAGMA table_info(contacts)").fetchall()]
+        if "is_read" not in columns:
+            conn.execute("ALTER TABLE contacts ADD COLUMN is_read INTEGER NOT NULL DEFAULT 0")
 
 
 def load_posts():
@@ -78,17 +82,36 @@ def delete_post_record(post_id):
 def load_contacts():
     with get_conn() as conn:
         rows = conn.execute(
-            "SELECT id, name, email, message, created_at FROM contacts ORDER BY created_at DESC"
+            "SELECT id, name, email, message, created_at, is_read FROM contacts ORDER BY created_at DESC"
         ).fetchall()
         return [dict(row) for row in rows]
+
+
+def get_contact(contact_id):
+    with get_conn() as conn:
+        row = conn.execute(
+            "SELECT id, name, email, message, created_at, is_read FROM contacts WHERE id = ?",
+            (contact_id,),
+        ).fetchone()
+        return dict(row) if row else None
 
 
 def create_contact_record(name, email, message):
     with get_conn() as conn:
         conn.execute(
-            "INSERT INTO contacts (id, name, email, message, created_at) VALUES (?, ?, ?, ?, ?)",
+            "INSERT INTO contacts (id, name, email, message, created_at, is_read) VALUES (?, ?, ?, ?, ?, 0)",
             (str(uuid4()), name, email, message, datetime.utcnow().isoformat()),
         )
+
+
+def mark_contact_read(contact_id):
+    with get_conn() as conn:
+        conn.execute("UPDATE contacts SET is_read = 1 WHERE id = ?", (contact_id,))
+
+
+def delete_contact_record(contact_id):
+    with get_conn() as conn:
+        conn.execute("DELETE FROM contacts WHERE id = ?", (contact_id,))
 
 
 def is_admin():
@@ -155,6 +178,35 @@ def admin_dashboard():
     if not is_admin():
         return redirect(url_for('admin_login'))
     return render_template('admin_dashboard.html', posts=load_posts(), contacts=load_contacts())
+
+
+@app.route('/admin/contacts/<contact_id>')
+def admin_contact_detail(contact_id):
+    if not is_admin():
+        return redirect(url_for('admin_login'))
+    contact = get_contact(contact_id)
+    if not contact:
+        flash('Contact message not found.', 'error')
+        return redirect(url_for('admin_dashboard'))
+    return render_template('admin_contact_detail.html', contact=contact)
+
+
+@app.route('/admin/contacts/<contact_id>/read', methods=['POST'])
+def admin_mark_contact_read(contact_id):
+    if not is_admin():
+        return redirect(url_for('admin_login'))
+    mark_contact_read(contact_id)
+    flash('Message marked as read.', 'success')
+    return redirect(url_for('admin_contact_detail', contact_id=contact_id))
+
+
+@app.route('/admin/contacts/<contact_id>/delete', methods=['POST'])
+def admin_delete_contact(contact_id):
+    if not is_admin():
+        return redirect(url_for('admin_login'))
+    delete_contact_record(contact_id)
+    flash('Contact message deleted.', 'success')
+    return redirect(url_for('admin_dashboard'))
 
 
 @app.route('/admin/posts', methods=['POST'])

@@ -99,15 +99,17 @@
 
       <article class="card" style="grid-column: 1 / -1;">
         <h2>Contact Messages</h2>
+        <p class="post-content" style="margin-top:-4px;">Open each message to view full details and actions.</p>
         {% if contacts %}
           {% for contact in contacts %}
             <div class="post-item">
               <div class="post-row">
                 <strong class="post-title">{{ contact.name }}</strong>
-                <span class="field-label" style="margin-bottom:0;">{{ contact.created_at[:10] }}</span>
+                <span class="field-label" style="margin-bottom:0;">{{ contact.created_at[:10] }} · {% if contact.is_read %}Read{% else %}Unread{% endif %}</span>
               </div>
               <p class="post-content" style="margin-top:4px;"><strong>Email:</strong> {{ contact.email }}</p>
-              <p class="post-content">{{ contact.message }}</p>
+              <p class="post-content">{{ contact.message[:120] }}{% if contact.message|length > 120 %}...{% endif %}</p>
+              <p style="margin-top:10px;"><a href="/admin/contacts/{{ contact.id }}" style="color:var(--mocha);text-decoration:none;">Open message →</a></p>
             </div>
           {% endfor %}
         {% else %}
