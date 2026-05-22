@@ -11,23 +11,13 @@ DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:////tmp/blog.db")
 
 
 def db_path():
-    """
-    Support sqlite file paths and force a writable location on serverless.
-    Accepted forms:
-    - sqlite:////tmp/blog.db
-    - sqlite:///relative.db
-    - /tmp/blog.db
-    """
     value = DATABASE_URL.strip()
     if value.startswith("postgres://") or value.startswith("postgresql://"):
-        # Prevent crash from unsupported driver configuration.
         return "/tmp/blog.db"
     if value.startswith("sqlite:///"):
         path = value.replace("sqlite:///", "", 1)
     else:
         path = value
-
-    # Vercel serverless writeable path is /tmp
     if not path.startswith("/tmp/"):
         path = "/tmp/blog.db"
     return path
@@ -47,6 +37,17 @@ def init_db():
                 id TEXT PRIMARY KEY,
                 title TEXT NOT NULL,
                 content TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS contacts (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                message TEXT NOT NULL,
                 created_at TEXT NOT NULL
             )
             """
@@ -72,6 +73,22 @@ def create_post_record(title, content):
 def delete_post_record(post_id):
     with get_conn() as conn:
         conn.execute("DELETE FROM posts WHERE id = ?", (post_id,))
+
+
+def load_contacts():
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT id, name, email, message, created_at FROM contacts ORDER BY created_at DESC"
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+
+def create_contact_record(name, email, message):
+    with get_conn() as conn:
+        conn.execute(
+            "INSERT INTO contacts (id, name, email, message, created_at) VALUES (?, ?, ?, ?, ?)",
+            (str(uuid4()), name, email, message, datetime.utcnow().isoformat()),
+        )
 
 
 def is_admin():
@@ -103,8 +120,21 @@ def blog():
     return render_template('blog.html', posts=load_posts())
 
 
-@app.route('/contact')
+@app.route('/contact', methods=['GET', 'POST'])
 def contact():
+    if request.method == 'POST':
+        name = request.form.get('name', '').strip()
+        email = request.form.get('email', '').strip()
+        message = request.form.get('message', '').strip()
+
+        if not name or not email or not message:
+            flash('Please complete all fields before sending.', 'error')
+            return render_template('contact.html')
+
+        create_contact_record(name, email, message)
+        flash('Message sent successfully ☕', 'success')
+        return redirect(url_for('contact'))
+
     return render_template('contact.html')
 
 
@@ -124,7 +154,7 @@ def admin_login():
 def admin_dashboard():
     if not is_admin():
         return redirect(url_for('admin_login'))
-    return render_template('admin_dashboard.html', posts=load_posts())
+    return render_template('admin_dashboard.html', posts=load_posts(), contacts=load_contacts())
 
 
 @app.route('/admin/posts', methods=['POST'])

@@ -96,6 +96,25 @@
           <p class="post-content">No posts yet. Create your first one.</p>
         {% endif %}
       </article>
+
+      <article class="card" style="grid-column: 1 / -1;">
+        <h2>Contact Messages</h2>
+        {% if contacts %}
+          {% for contact in contacts %}
+            <div class="post-item">
+              <div class="post-row">
+                <strong class="post-title">{{ contact.name }}</strong>
+                <span class="field-label" style="margin-bottom:0;">{{ contact.created_at[:10] }}</span>
+              </div>
+              <p class="post-content" style="margin-top:4px;"><strong>Email:</strong> {{ contact.email }}</p>
+              <p class="post-content">{{ contact.message }}</p>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="post-content">No contact messages yet.</p>
+        {% endif %}
+      </article>
+
     </section>
   </main>
 </body>
