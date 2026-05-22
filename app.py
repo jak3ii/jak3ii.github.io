@@ -7,13 +7,30 @@ from uuid import uuid4
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "change-this-secret")
 
-DATABASE_URL = os.environ.get("DATABASE_URL", "blog.db")
+DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:////tmp/blog.db")
 
 
 def db_path():
-    if DATABASE_URL.startswith("sqlite:///"):
-        return DATABASE_URL.replace("sqlite:///", "", 1)
-    return DATABASE_URL
+    """
+    Support sqlite file paths and force a writable location on serverless.
+    Accepted forms:
+    - sqlite:////tmp/blog.db
+    - sqlite:///relative.db
+    - /tmp/blog.db
+    """
+    value = DATABASE_URL.strip()
+    if value.startswith("postgres://") or value.startswith("postgresql://"):
+        # Prevent crash from unsupported driver configuration.
+        return "/tmp/blog.db"
+    if value.startswith("sqlite:///"):
+        path = value.replace("sqlite:///", "", 1)
+    else:
+        path = value
+
+    # Vercel serverless writeable path is /tmp
+    if not path.startswith("/tmp/"):
+        path = "/tmp/blog.db"
+    return path
 
 
 def get_conn():
