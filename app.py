@@ -1,29 +1,60 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 import os
-import json
-from pathlib import Path
+import sqlite3
 from datetime import datetime
 from uuid import uuid4
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "change-this-secret")
 
-DATA_DIR = Path("data")
-POSTS_FILE = DATA_DIR / "posts.json"
+DATABASE_URL = os.environ.get("DATABASE_URL", "blog.db")
+
+
+def db_path():
+    if DATABASE_URL.startswith("sqlite:///"):
+        return DATABASE_URL.replace("sqlite:///", "", 1)
+    return DATABASE_URL
+
+
+def get_conn():
+    conn = sqlite3.connect(db_path())
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db():
+    with get_conn() as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS posts (
+                id TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                content TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
 
 
 def load_posts():
-    if not POSTS_FILE.exists():
-        return []
-    with POSTS_FILE.open("r", encoding="utf-8") as f:
-        posts = json.load(f)
-    return sorted(posts, key=lambda p: p.get("created_at", ""), reverse=True)
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT id, title, content, created_at FROM posts ORDER BY created_at DESC"
+        ).fetchall()
+        return [dict(row) for row in rows]
 
 
-def save_posts(posts):
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    with POSTS_FILE.open("w", encoding="utf-8") as f:
-        json.dump(posts, f, indent=2, ensure_ascii=False)
+def create_post_record(title, content):
+    with get_conn() as conn:
+        conn.execute(
+            "INSERT INTO posts (id, title, content, created_at) VALUES (?, ?, ?, ?)",
+            (str(uuid4()), title, content, datetime.utcnow().isoformat()),
+        )
+
+
+def delete_post_record(post_id):
+    with get_conn() as conn:
+        conn.execute("DELETE FROM posts WHERE id = ?", (post_id,))
 
 
 def is_admin():
@@ -90,14 +121,7 @@ def create_post():
         flash('Title and content are required.', 'error')
         return redirect(url_for('admin_dashboard'))
 
-    posts = load_posts()
-    posts.append({
-        'id': str(uuid4()),
-        'title': title,
-        'content': content,
-        'created_at': datetime.utcnow().isoformat()
-    })
-    save_posts(posts)
+    create_post_record(title, content)
     flash('Post created.', 'success')
     return redirect(url_for('admin_dashboard'))
 
@@ -107,9 +131,7 @@ def delete_post(post_id):
     if not is_admin():
         return redirect(url_for('admin_login'))
 
-    posts = load_posts()
-    updated_posts = [post for post in posts if post.get('id') != post_id]
-    save_posts(updated_posts)
+    delete_post_record(post_id)
     flash('Post deleted.', 'success')
     return redirect(url_for('admin_dashboard'))
 
@@ -120,6 +142,8 @@ def admin_logout():
     flash('Logged out.', 'success')
     return redirect(url_for('admin_login'))
 
+
+init_db()
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 8080)))
